@@ -16,7 +16,7 @@ use Override;
 /**
  * German Leitweg-ID `<coarse>[-<fine>]-<check>` (KoSIT Format-Spezifikation v2.0.2): 2 to 12 digits, an optional fine
  * address of 1 to 30 of `[A-Z0-9]`, two check digits. Spaces are dropped and letters upper-cased. Branch R: the check is
- * reported by {@see self::hasValidCheckDigits()} and never refuses, because IDs issued under KoSIT v1.x used another
+ * reported by {@see self::hasValidCheckDigit()} and never refuses, because IDs issued under KoSIT v1.x used another
  * check and may still be live.
  *
  * @see https://github.com/msstc4php/vo-einvoicing/blob/main/docs/sources/EINVOICING.md "DE Leitweg-ID"
@@ -67,10 +67,10 @@ final class LeitwegId extends AbstractStringValueObject
      */
     public function fineAddress(): ?string
     {
-        $coarseLength = \strlen($this->coarseAddress());
-        $fineLength = \strlen($this->value) - $coarseLength - 4;
+        $first = \strcspn($this->value, '-');
+        $last = \strlen($this->value) - 3;
 
-        return $fineLength > 0 ? Slice::of($this->value, $coarseLength + 1, $fineLength) : null;
+        return $last === $first ? null : Slice::of($this->value, $first + 1, $last - $first - 1);
     }
 
     /**
@@ -94,7 +94,7 @@ final class LeitwegId extends AbstractStringValueObject
     /**
      * Reports the MOD 97-10 check of v2.0; a mismatch is not a refusal (see the class note).
      */
-    public function hasValidCheckDigits(): bool
+    public function hasValidCheckDigit(): bool
     {
         return LeitwegCheckDigits::isValid($this->coarseAddress() . $this->fineAddress() . $this->checkDigits());
     }

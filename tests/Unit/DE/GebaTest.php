@@ -71,6 +71,10 @@ final class GebaTest extends TestCase
         yield 'empty sub-address' => ['DE123456789.'];
         yield 'other country' => ['AT123456789'];
         yield 'sub-address before mark' => ['DE123456789.A-12345'];
+        yield 'underscore in sub-address' => ['DE123456789.A_B'];
+        yield 'tilde in sub-address' => ['DE123456789.A~B'];
+        yield 'hyphen in sub-address' => ['DE123456789.A-B'];
+        yield 'non-ASCII letter in sub-address' => ["DE123456789.\u{E4}"];
         yield 'empty' => [''];
         yield 'trailing newline' => ["DE123456789\n"];
     }

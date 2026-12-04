@@ -32,7 +32,7 @@ final class LeitwegIdTest extends TestCase
         self::assertSame('1234512345', $id->fineAddress());
         self::assertSame('06', $id->checkDigits());
         self::assertSame('04', $id->stateCode());
-        self::assertTrue($id->hasValidCheckDigits());
+        self::assertTrue($id->hasValidCheckDigit());
         self::assertSame('04011000-1234512345-06', (string) $id);
         self::assertSame('"04011000-1234512345-06"', \json_encode($id));
     }
@@ -50,7 +50,7 @@ final class LeitwegIdTest extends TestCase
         self::assertNull($id->fineAddress());
         self::assertSame('991', $id->coarseAddress());
         self::assertSame('99', $id->stateCode());
-        self::assertTrue($id->hasValidCheckDigits());
+        self::assertTrue($id->hasValidCheckDigit());
     }
 
     public function testFromPartsUppercasesTheFineAddress(): void
@@ -68,7 +68,7 @@ final class LeitwegIdTest extends TestCase
         $id = LeitwegId::from('04011000-1234512345-07');
 
         self::assertSame('07', $id->checkDigits());
-        self::assertFalse($id->hasValidCheckDigits());
+        self::assertFalse($id->hasValidCheckDigit());
     }
 
     public function testAnUnknownStateCodeIsKept(): void

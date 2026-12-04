@@ -23,12 +23,12 @@ final class ApiAbsenceTest extends TestCase
     public static function absent(): iterable
     {
         foreach ([SchemeCode::class, ParticipantIdentifier::class, ElectronicAddress::class] as $class) {
-            foreach (['fromParts', 'hasValidCheckDigits', 'masked'] as $method) {
+            foreach (['fromParts', 'hasValidCheckDigit', 'masked'] as $method) {
                 yield $class . '::' . $method => [$class, $method];
             }
         }
 
-        foreach (['fromParts', 'hasValidCheckDigits'] as $method) {
+        foreach (['fromParts', 'hasValidCheckDigit'] as $method) {
             yield Geba::class . '::' . $method => [Geba::class, $method];
         }
 

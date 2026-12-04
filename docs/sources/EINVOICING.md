@@ -201,6 +201,13 @@ KoSIT, *GEBA Formatspezifikation* v1.0.1, Fassung vom 15.12.2025, status reached
 > Starts with the W-IdNr, i.e. `DE` and 9 digits; the distinguishing mark is `-` and exactly 5 digits; the sub-address
 > is `.` and 1 to 8 characters, case-insensitive.
 
+Section 2.3 (Unter-Adressierung), read again 2026-12-04 UTC:
+
+> "Besteht aus 1 bis 8 Zeichen"; "Nutzt ausschließlich die folgenden alpha-numerischen Zeichen: abcdefghijklmnopqrstuvwxyz
+> ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789"; "Ohne Beachtung der Groß-Kleinschreibung („case-insensitive")"
+>
+> The sub-address is 1 to 8 ASCII letters or digits, case-insensitive; no underscore, tilde or hyphen. Stored upper-case.
+
 The Peppol 0246 pattern is `DE[0-9]{9}(-[0-9]{5})?(\.[0-9A-Z]{1,8})?`. The W-IdNr check digit is not in this text.
 Outcome: **F** with decoders `wIdNr()`, `distinguishingMark()`, `subAddress()`. (The family's `EU\VatNumber` DE check is
 report only through the BMF text, a separate source.)
