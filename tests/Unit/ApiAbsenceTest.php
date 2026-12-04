@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace MSSTC4PHP\ValueObject\EInvoicing\Tests\Unit;
 
+use MSSTC4PHP\ValueObject\EInvoicing\DE\Geba;
+use MSSTC4PHP\ValueObject\EInvoicing\DE\LeitwegId;
 use MSSTC4PHP\ValueObject\EInvoicing\En16931\ElectronicAddress;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\SchemeCode;
@@ -25,6 +27,13 @@ final class ApiAbsenceTest extends TestCase
                 yield $class . '::' . $method => [$class, $method];
             }
         }
+
+        foreach (['fromParts', 'hasValidCheckDigits'] as $method) {
+            yield Geba::class . '::' . $method => [Geba::class, $method];
+        }
+
+        yield LeitwegId::class . '::masked' => [LeitwegId::class, 'masked'];
+        yield Geba::class . '::masked' => [Geba::class, 'masked'];
     }
 
     /**
