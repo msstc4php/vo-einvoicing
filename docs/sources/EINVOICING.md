@@ -393,6 +393,9 @@ can carry a code that is no longer listed: **a delisted code is never refused**.
 - UNTDID 1001, 4461 and UNCL 5305 names are UN material. UNECE copyright notice (Internet Archive copy of
   `unece.org/copyright-notice`, 2025-09-03): "All rights reserved ... without permission". ICD and EAS names belong to the
   scheme owners.
+  **The UNECE notice was carried over from the research notes and was not re-read in the read window or afterwards**;
+  it is quoted from those notes, not confirmed against the archive copy. The decision not to bundle UN lists does not
+  depend on it: the values are not needed for the format-only classes.
 - Consequence: bundle **code values only**. VATEX codes are EU-owned: bundled with attribution (CC BY 4.0, source,
   version, changes stated) in the package docs. 1001 / 4461 / 5305 and EAS / ICD code values are bare facts but carry
   **no UN or ICD descriptions**; per the controller ruling above no list is bundled and no `isListed…()` exists for

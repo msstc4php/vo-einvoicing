@@ -12,10 +12,9 @@ Engineer notes for `msstc4php/vo-einvoicing`. Team-readable, not user-facing doc
 
 Related: `docs/sources/EINVOICING.md` (the authority for every rule), `../vo-einvoicing-doctrine/.claude/docs/`.
 
-## Scaffold facts (Task 1)
+## Scaffold facts
 
 - `Internal\Input::compact($value, $separators)` drops ASCII spaces and the given separator bytes, then ASCII-uppercases;
   `Input::trim()` strips surrounding whitespace and keeps case and inner characters.
 - `Internal\Rules::fail($type, $reason)` is the only way to build the refusal: `<type> <reason>.`, never any input.
-- `tests/Unit/EInvoicingContractTest::rows()` and `ApiAbsenceTest::absent()` start empty; the row tests skip on a
-  placeholder data set. Every later class adds its row.
+- `tests/Unit/EInvoicingContractTest::rows()` and `ApiAbsenceTest::absent()` hold one row per class; every new class adds its row.
