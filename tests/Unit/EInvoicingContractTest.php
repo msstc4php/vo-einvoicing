@@ -8,6 +8,7 @@ use MSSTC4PHP\ValueObject\EInvoicing\DE\Geba;
 use MSSTC4PHP\ValueObject\EInvoicing\DE\LeitwegId;
 use MSSTC4PHP\ValueObject\EInvoicing\En16931\ElectronicAddress;
 use MSSTC4PHP\ValueObject\EInvoicing\Exception\InvalidEInvoicingIdentifierException;
+use MSSTC4PHP\ValueObject\EInvoicing\IT\CodiceDestinatario;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\SchemeCode;
 use MSSTC4PHP\ValueObject\Exception\InvalidValueObjectException;
@@ -117,6 +118,7 @@ final class EInvoicingContractTest extends TestCase
             ElectronicAddress::class => ['0088:' . \str_repeat("\u{E9}", 254), ['08:abc']],
             LeitwegId::class => ['123456789012-' . \str_repeat('A', 30) . '-00', ['1-06']],
             Geba::class => ['DE123456789-12345.ABCDEFGH', ['DE12345678']],
+            CodiceDestinatario::class => ['ABC1234', ['ABC12']],
         ];
     }
 
