@@ -280,9 +280,12 @@ OpenAPI `KsefNumber`: minLength 35, maxLength 36, pattern
 >
 > A 36-character KSeF number is accepted to stay backward compatible with KSeF 1.0.
 
+The date is "data przesłania faktury do KSeF", assigned by KSeF itself, so a non-calendar date cannot be issued and is
+refused as `INVALID_FORMAT` (controller ruling 2026-12-04 UTC).
+
 Outcome: **E** for the 35-character KSeF 2.0 form (CRC-8 over the first 32 characters; a wrong check is refused,
 `fromParts()` computes it). The 36-character KSeF 1.0 form (hyphen inside the technical part) has no official CRC text:
-it is accepted by format only and `hasValidChecksum()` returns `null`; `isLegacyFormat()` tells them apart.
+it is accepted by format only and `hasValidCheckDigit()` returns `null`; `isLegacyFormat()` tells them apart.
 
 The collective identifier ("identyfikator zbiorczy", 35 characters, `collectiveIdentifierNumber` min / max 35 in the
 OpenAPI) is **not built**: its structure is shown only as an image on

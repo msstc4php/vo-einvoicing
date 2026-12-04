@@ -19,7 +19,7 @@ use Override;
  * Polish KSeF number `<NIP>-<YYYYMMDD>-<12 hex>-<CRC-8>` (MF ksef-docs, OpenAPI `KsefNumber`). Spaces are dropped and
  * letters upper-cased. Branch E for the 35-character KSeF 2.0 form: a wrong CRC-8 is refused. The 36-character KSeF 1.0
  * form (a hyphen inside the technical part) is accepted by format only, because no official CRC text exists for it;
- * {@see self::hasValidChecksum()} returns null for it. The NIP is not validated here (see vo-organisations `PL\Nip`).
+ * {@see self::hasValidCheckDigit()} returns null for it. The NIP is not validated here (see vo-organisations `PL\Nip`).
  *
  * @see https://github.com/msstc4php/vo-einvoicing/blob/main/docs/sources/EINVOICING.md "PL numer KSeF"
  */
@@ -90,7 +90,7 @@ final class KsefNumber extends AbstractStringValueObject
     /**
      * True for the 35-character form (a wrong CRC never gets in); null for the KSeF 1.0 form, which has no CRC rule.
      */
-    public function hasValidChecksum(): ?bool
+    public function hasValidCheckDigit(): ?bool
     {
         return $this->isLegacyFormat() ? null : KsefChecksum::isValid($this->value);
     }

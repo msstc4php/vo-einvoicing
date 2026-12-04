@@ -23,6 +23,8 @@ final class KsefChecksumTest extends TestCase
     {
         yield 'MF example' => ['5265877635-20250826-0100001AF629', 'AF'];
         yield 'all ones NIP' => ['1111111111-20260201-000000000000', 'E2'];
+        yield 'all nines NIP, all F' => ['9999999999-20301231-FFFFFFFFFFFF', '88'];
+        yield 'leap day, mixed hex' => ['1234563218-20240229-ABCDEF012345', 'AB'];
         yield 'last character changed' => ['5265877635-20250826-0100001AF62A', 'C0'];
     }
 

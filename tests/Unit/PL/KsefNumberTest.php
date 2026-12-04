@@ -35,7 +35,7 @@ final class KsefNumberTest extends TestCase
         self::assertSame('0100001AF629', $number->technicalPart());
         self::assertSame('AF', $number->checksum());
         self::assertFalse($number->isLegacyFormat());
-        self::assertTrue($number->hasValidChecksum());
+        self::assertTrue($number->hasValidCheckDigit());
         self::assertSame('5265877635-20250826-0100001AF629-AF', (string) $number);
         self::assertSame('"5265877635-20250826-0100001AF629-AF"', \json_encode($number));
     }
@@ -45,7 +45,7 @@ final class KsefNumberTest extends TestCase
         $number = KsefNumber::from('5265877635-20250826-010000-1AF629-AF');
 
         self::assertTrue($number->isLegacyFormat());
-        self::assertNull($number->hasValidChecksum());
+        self::assertNull($number->hasValidCheckDigit());
         self::assertSame('0100001AF629', $number->technicalPart());
         self::assertSame('AF', $number->checksum());
         self::assertSame('5265877635-20250826-010000-1AF629-AF', (string) $number);
@@ -53,7 +53,7 @@ final class KsefNumberTest extends TestCase
 
     public function testTheLegacyFormWithAnyChecksumStaysValid(): void
     {
-        self::assertNull(KsefNumber::from('5265877635-20250826-010000-1AF629-00')->hasValidChecksum());
+        self::assertNull(KsefNumber::from('5265877635-20250826-010000-1AF629-00')->hasValidCheckDigit());
     }
 
     public function testSpacesAreDroppedAndLettersUppercased(): void
@@ -85,6 +85,7 @@ final class KsefNumberTest extends TestCase
         yield 'non-hex character' => ['5265877635-20250826-0100001AF62G-AF', Reason::INVALID_FORMAT];
         yield 'too short' => ['5265877635-20250826-0100001AF629-A', Reason::INVALID_FORMAT];
         yield 'wrong checksum' => ['5265877635-20250826-0100001AF629-AE', Reason::WRONG_CHECKSUM];
+        yield 'trailing newline' => ["5265877635-20250826-0100001AF629-AF\n", Reason::INVALID_FORMAT];
         yield 'empty' => ['', Reason::INVALID_FORMAT];
     }
 
