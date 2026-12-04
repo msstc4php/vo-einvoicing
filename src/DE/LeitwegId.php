@@ -15,9 +15,9 @@ use Override;
 
 /**
  * German Leitweg-ID `<coarse>[-<fine>]-<check>` (KoSIT Format-Spezifikation v2.0.2): 2 to 12 digits, an optional fine
- * address of 1 to 30 of `[A-Z0-9]`, two check digits. Spaces are dropped and letters upper-cased. Branch R: the check is
- * reported by {@see self::hasValidCheckDigit()} and never refuses, because IDs issued under KoSIT v1.x used another
- * check and may still be live.
+ * address of 1 to 30 of `[A-Z0-9]`, two check digits. Spaces are dropped and letters upper-cased. Branch R: the
+ * check is reported by {@see self::hasValidCheckDigit()} and never refuses, because IDs issued under KoSIT v1.x used
+ * another check and may still be live.
  *
  * @see https://github.com/msstc4php/vo-einvoicing/blob/main/docs/sources/EINVOICING.md "DE Leitweg-ID"
  */
@@ -102,7 +102,7 @@ final class LeitwegId extends AbstractStringValueObject
     #[Override]
     protected function parse(string $value): string
     {
-        $value = Input::compact($value, '');
+        $value = Input::compact($value);
 
         if (\preg_match('/\A' . self::COARSE_PATTERN . '(?:-' . self::FINE_PATTERN . ')?-[0-9]{2}\z/', $value) !== 1) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);

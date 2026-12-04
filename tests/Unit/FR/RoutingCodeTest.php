@@ -45,6 +45,8 @@ final class RoutingCodeTest extends TestCase
         yield 'inner space' => ['A B'];
         yield 'accent' => ["\u{E9}"];
         yield 'trailing newline after inner' => ["A\nB"];
+        yield 'edge NUL' => ["\0ABC\0"];
+        yield 'edge vertical tab' => ["ABC\x0B"];
     }
 
     #[DataProvider('refused')]

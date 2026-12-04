@@ -14,7 +14,8 @@ Related: `docs/sources/EINVOICING.md` (the authority for every rule), `../vo-ein
 
 ## Scaffold facts
 
-- `Internal\Input::compact($value, $separators)` drops ASCII spaces and the given separator bytes, then ASCII-uppercases;
-  `Input::trim()` strips surrounding whitespace and keeps case and inner characters.
+- `Internal\Input::compact($value)` drops ASCII spaces, then ASCII-uppercases;
+  `Input::trim()` strips surrounding space, tab, CR and LF only (NUL and vertical tab stay and are then refused by the
+  shape) and keeps case and inner characters. `ElectronicAddress::of()` and `ParticipantIdentifier::of()` normalise as `from()`.
 - `Internal\Rules::fail($type, $reason)` is the only way to build the refusal: `<type> <reason>.`, never any input.
 - `tests/Unit/EInvoicingContractTest::rows()` and `ApiAbsenceTest::absent()` hold one row per class; every new class adds its row.

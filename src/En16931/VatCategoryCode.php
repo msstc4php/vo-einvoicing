@@ -45,7 +45,7 @@ final class VatCategoryCode extends AbstractStringValueObject
     #[Override]
     protected function parse(string $value): string
     {
-        $value = Input::compact($value, '');
+        $value = Input::compact($value);
 
         if (\preg_match('/\A[A-Z]{1,2}\z/', $value) !== 1) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);

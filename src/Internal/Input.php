@@ -16,23 +16,19 @@ final class Input
     }
 
     /**
-     * Drops ASCII spaces and each byte of `$separators` and uppercases ASCII letters only; any other byte is left for
-     * the caller's shape check to refuse.
-     *
-     * @param string $separators the printed form's separator bytes of one class, for example "./-"
+     * Drops ASCII spaces and uppercases ASCII letters only; any other byte is left for the caller's shape check to
+     * refuse.
      */
-    public static function compact(string $value, string $separators): string
+    public static function compact(string $value): string
     {
-        $drop = ' ' . $separators;
-
-        return \strtoupper(\strtr($value, \array_fill_keys(\str_split($drop), '')));
+        return \strtoupper(\str_replace(' ', '', $value));
     }
 
     /**
-     * Strips surrounding whitespace only; case and inner characters are kept.
+     * Strips surrounding space, tab, CR and LF only (not NUL or vertical tab); case and inner characters are kept.
      */
     public static function trim(string $value): string
     {
-        return \trim($value);
+        return \trim($value, " \t\r\n");
     }
 }

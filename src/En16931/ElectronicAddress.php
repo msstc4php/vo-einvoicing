@@ -31,16 +31,14 @@ final class ElectronicAddress extends AbstractStringValueObject
     private const string IDENTIFIER_PATTERN = '[^\p{Cc}]{1,254}';
 
     /**
-     * Takes the parts as given, without trimming; {@see self::from()} trims. The scheme is upper-cased.
+     * Normalises exactly as {@see self::from()} does: surrounding ASCII white space is trimmed and the scheme is
+     * upper-cased.
      *
      * @throws InvalidEInvoicingIdentifierException when the scheme or the identifier is not valid
      */
     public static function of(string $scheme, string $identifier): self
     {
-        if (
-            \preg_match('/\A(?:[0-9]{4}|[A-Za-z]{2})\z/', $scheme) !== 1
-            || \preg_match('/\A' . self::IDENTIFIER_PATTERN . '\z/u', $identifier) !== 1
-        ) {
+        if (\preg_match('/\A(?:[0-9]{4}|[A-Za-z]{2})\z/', \ltrim($scheme, " \t\r\n")) !== 1) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);
         }
 
@@ -68,7 +66,7 @@ final class ElectronicAddress extends AbstractStringValueObject
      */
     public function isIcdScheme(): bool
     {
-        return \ctype_digit($this->scheme());
+        return \strlen($this->scheme()) === 4;
     }
 
     #[Override]

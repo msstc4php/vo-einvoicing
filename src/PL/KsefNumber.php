@@ -71,7 +71,7 @@ final class KsefNumber extends AbstractStringValueObject
      */
     public function technicalPart(): string
     {
-        return Slice::of(\strtr(Slice::of($this->value, 20, $this->isLegacyFormat() ? 13 : 12), ['-' => '']), 0);
+        return Slice::of($this->value, 20, 6) . Slice::of($this->value, -9, 6);
     }
 
     /**
@@ -98,7 +98,7 @@ final class KsefNumber extends AbstractStringValueObject
     #[Override]
     protected function parse(string $value): string
     {
-        $value = Input::compact($value, '');
+        $value = Input::compact($value);
 
         if (\preg_match(self::SHAPE, $value, $matches) !== 1 || !KsefCalendar::isDate($matches[2])) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);

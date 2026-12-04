@@ -41,7 +41,7 @@ final class InvoiceTypeCode extends AbstractStringValueObject
     #[Override]
     protected function parse(string $value): string
     {
-        $value = Input::compact($value, '');
+        $value = Input::compact($value);
 
         if (\preg_match('/\A[0-9]{1,3}\z/', $value) !== 1) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);

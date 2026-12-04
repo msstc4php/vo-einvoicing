@@ -25,14 +25,9 @@ final class VatexCodesTest extends TestCase
         self::assertCount(106, VatexCodes::VALUES);
     }
 
-    public function testThereAreNoDuplicates(): void
-    {
-        self::assertCount(\count(VatexCodes::VALUES), \array_unique(VatexCodes::VALUES));
-    }
-
     public function testTheAreaCountsMatchTheSource(): void
     {
-        $counts = \array_count_values(\array_map(static fn (string $code): string => \substr($code, 6, 2), VatexCodes::VALUES));
+        $counts = \array_count_values(\array_map(static fn (string $code): string => \substr($code, 6, 2), $this->codes()));
 
         self::assertSame(['EU' => 62, 'FR' => 26, 'ES' => 18], $counts);
     }
@@ -41,13 +36,13 @@ final class VatexCodesTest extends TestCase
     {
         $longest = 0;
 
-        foreach (VatexCodes::VALUES as $code) {
+        foreach ($this->codes() as $code) {
             self::assertSame($code, (string) VatExemptionReasonCode::from($code));
             $longest = \max($longest, \mb_strlen($code));
         }
 
         self::assertSame(22, $longest);
-        self::assertContains('VATEX-FR-298SEXDECIESA', VatexCodes::VALUES);
+        self::assertTrue(VatexCodes::contains('VATEX-FR-298SEXDECIESA'));
     }
 
     public function testContainsIsExactAndCaseSensitive(): void
@@ -55,5 +50,13 @@ final class VatexCodesTest extends TestCase
         self::assertTrue(VatexCodes::contains('VATEX-EU-AE'));
         self::assertFalse(VatexCodes::contains('vatex-eu-ae'));
         self::assertFalse(VatexCodes::contains('VATEX-EU-ZZ'));
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function codes(): array
+    {
+        return \array_map(\strval(...), \array_keys(VatexCodes::VALUES));
     }
 }

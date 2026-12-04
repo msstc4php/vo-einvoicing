@@ -49,7 +49,7 @@ final class CodiceDestinatario extends AbstractStringValueObject
     #[Override]
     protected function parse(string $value): string
     {
-        $value = Input::compact($value, '');
+        $value = Input::compact($value);
 
         if (\preg_match('/\A[A-Z0-9]{6,7}\z/', $value) !== 1) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);

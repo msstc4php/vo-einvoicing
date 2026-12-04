@@ -20,7 +20,7 @@ is under [Backward compatibility](#backward-compatibility).
 composer require msstc4php/vo-einvoicing:^0.1
 ```
 
-Runtime requirements: `msstc4php/vo-base ^1.4`. No framework, no extension;
+Runtime requirements: `msstc4php/vo-base ^1.4`. No framework; no extension beyond the `ext-bcmath` that `vo-base` requires;
 no network access.
 
 ## Usage
@@ -68,7 +68,7 @@ format only. Where a class is F but reports something, the cell says so.
 
 | Class | Source | Branch | Value and accessors |
 |---|---|---|---|
-| `Peppol\ParticipantIdentifier` | OpenPeppol, Policy for use of Identifiers v4.4.0 | F | 4-digit scheme, `:`, 1-130 of `[A-Za-z0-9._~-]`; case kept, `equals()` ignores case; `of($scheme, $value)`, `scheme(): SchemeCode`, `value()`, `toUri()`; the `iso6523-actorid-upis::` prefix is accepted and dropped; any scheme, even removed, is accepted |
+| `Peppol\ParticipantIdentifier` | OpenPeppol, Policy for use of Identifiers v4.4.0 | F | 4-digit scheme, `:`, 1-130 of `[A-Za-z0-9._~-]`; case kept, `equals()` ignores case; `of($scheme, $value)` (trims like `from()`), `scheme(): SchemeCode`, `value()`, `toUri()`; the `iso6523-actorid-upis::` prefix is accepted and dropped; any scheme, even removed, is accepted |
 | `Peppol\SchemeCode` | OpenPeppol Policy; ISO/IEC 6523 ICD | F | 4 digits; `isPeppolExtension()` (`99xx`) |
 | `En16931\ElectronicAddress` | EN 16931 BT-34 / BT-49 (EAS); length is a package ruling | F | EAS scheme (4 digits or 2 letters, stored upper-case) `:` 1-254 characters of UTF-8 without control characters; `of()`, `scheme()`, `identifier()`, `isIcdScheme()` |
 | `En16931\InvoiceTypeCode` | UNTDID 1001 as used in EN 16931 | F | 1-3 digits; constants `COMMERCIAL_INVOICE` 380, `CREDIT_NOTE` 381, `CORRECTED_INVOICE` 384, `SELF_BILLED_INVOICE` 389, `PARTIAL_INVOICE` 326; `isCreditNote()` |
@@ -96,7 +96,7 @@ The canonical string is the identifier as the standard writes it. Two kinds of i
 - **compact**: strips ASCII spaces and uppercases ASCII letters; nothing else is accepted. `DE\LeitwegId`, `DE\Geba`,
   `IT\CodiceDestinatario`, `PL\KsefNumber`, `Peppol\SchemeCode`, `En16931\InvoiceTypeCode`, `PaymentMeansCode`,
   `VatCategoryCode`, `VatExemptionReasonCode`.
-- **trim**: strips surrounding white space only and keeps case and inner characters. `Peppol\ParticipantIdentifier`
+- **trim**: strips surrounding space, tab, CR and LF only (a NUL or vertical tab at the edge is refused) and keeps case and inner characters. `Peppol\ParticipantIdentifier`
   (case-insensitive for `equals()`, case-sensitive in storage), `En16931\ElectronicAddress` (only the scheme is
   uppercased), `FR\AddressingIdentifier`, `FR\RoutingCode`.
 

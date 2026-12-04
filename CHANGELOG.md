@@ -14,6 +14,8 @@
 - Germany: `DE\LeitwegId` (MOD 97-10 check reported by `hasValidCheckDigit()`, never refused; `fromParts()`) and
   `DE\Geba` (W-IdNr, distinguishing mark, sub-address).
 - Italy: `IT\CodiceDestinatario`.
+- Input handling: surrounding space, tab, CR and LF are trimmed (a NUL or vertical tab is refused); `of()` normalises
+  as `from()`; no extension beyond `vo-base`'s `ext-bcmath` is needed.
 - Poland: `PL\KsefNumber` (CRC-8 enforced for the 35-character form, the 36-character KSeF 1.0 form accepted with a null
   check; `fromParts()`).
 - France: `FR\AddressingIdentifier` with `FR\AddressingMesh`, and `FR\RoutingCode`.

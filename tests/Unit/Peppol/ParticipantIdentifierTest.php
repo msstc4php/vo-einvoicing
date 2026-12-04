@@ -41,6 +41,18 @@ final class ParticipantIdentifierTest extends TestCase
         self::assertTrue(ParticipantIdentifier::of(SchemeCode::from('0204'), 'abc')->equals(ParticipantIdentifier::from('0204:abc')));
     }
 
+    public function testOfNormalisesLikeFrom(): void
+    {
+        self::assertSame('0088:abc', (string) ParticipantIdentifier::of(" 0088", "abc \t"));
+    }
+
+    public function testAnEdgeNulIsRefused(): void
+    {
+        $this->expectException(InvalidEInvoicingIdentifierException::class);
+
+        ParticipantIdentifier::from("0088:abc\0");
+    }
+
     public function testTheMetaSchemeAndSurroundingWhitespaceAreDropped(): void
     {
         self::assertSame('0088:abc', (string) ParticipantIdentifier::from(" iso6523-actorid-upis::0088:abc\n"));
@@ -113,7 +125,9 @@ final class ParticipantIdentifierTest extends TestCase
     {
         yield 'bad scheme' => ['88', 'abc'];
         yield 'empty value' => ['0088', ''];
-        yield 'trailing newline' => ['0088', "abc\n"];
+        yield 'edge NUL' => ['0088', "abc\0"];
+        yield 'inner space in scheme' => ['00 88', 'abc'];
+        yield 'meta scheme in scheme' => ['iso6523-actorid-upis::0088', 'abc'];
         yield 'leading space' => ['0088', ' abc'];
     }
 

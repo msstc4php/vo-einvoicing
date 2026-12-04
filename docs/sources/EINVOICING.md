@@ -135,7 +135,7 @@ used for refusal. Per-scheme checks (0208, 9925, 0190 and the like) belong to th
 
 Outcome: **F** for `Peppol\ParticipantIdentifier`: `NNNN:value`, scheme 4 digits, value 1 to 130 of `[A-Za-z0-9._~-]`,
 case-insensitive equality, no scheme table. **F** for `Peppol\SchemeCode`: exactly 4 digits.
-`En16931\ElectronicAddress` (BT-34 / BT-49) is **F**: an EAS scheme (4 digits, or two upper-case letters such as `EM`)
+`En16931\ElectronicAddress` (BT-34 / BT-49) is **F**: an EAS scheme (4 digits, or two ASCII letters in any case, stored upper-case; ruling below)
 and a non-empty identifier, see [EN 16931 code lists](#en-16931-code-lists-and-vatex).
 
 ## ISO/IEC 6523 ICD list

@@ -54,7 +54,7 @@ final class Geba extends AbstractStringValueObject
     #[Override]
     protected function parse(string $value): string
     {
-        $value = Input::compact($value, '');
+        $value = Input::compact($value);
 
         if (\preg_match('/\ADE[0-9]{9}(?:-[0-9]{5})?(?:\.[A-Z0-9]{1,8})?\z/', $value) !== 1) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);

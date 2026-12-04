@@ -44,7 +44,7 @@ class is F.
 
 ## Gotchas
 
-- `Peppol\ParticipantIdentifier`: `equals()` ignores case (the meta scheme and values are case-insensitive in the network)
+- `Peppol\ParticipantIdentifier`: `equals()` ignores case (the value is case-insensitive, POLICY 2; the `iso6523-actorid-upis::` prefix is matched case-sensitively, POLICY 5)
   but the stored string keeps the input case; `toUri()` and the dropped `iso6523-actorid-upis::` prefix rest on the
   Policy's examples, not a quoted rule. Any scheme is accepted, including removed ones.
 - `DE\LeitwegId` is R, not E, because KoSIT v2.0 changed the check and v1.x IDs may be live; never refuse on the check.

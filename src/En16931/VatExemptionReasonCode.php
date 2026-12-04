@@ -14,8 +14,8 @@ use Override;
 
 /**
  * EN 16931 VAT exemption reason code (BT-121, VATEX): `VATEX-`, a two-letter area, `-` and 1 to 55 of upper-case
- * letters, digits, `/`, `.`, `_` and `-`; any case accepted and stored upper-case. Branch F: a code outside the bundled list is
- * accepted, because the list changes every six months; {@see self::isListed()} only reports.
+ * letters, digits, `/`, `.`, `_` and `-`; any case accepted and stored upper-case. Branch F: a code outside the bundled
+ * list is accepted, because the list changes every six months; {@see self::isListed()} only reports.
  *
  * @see https://github.com/msstc4php/vo-einvoicing/blob/main/docs/sources/EINVOICING.md "EN 16931 code lists and VATEX"
  */
@@ -45,7 +45,7 @@ final class VatExemptionReasonCode extends AbstractStringValueObject
     #[Override]
     protected function parse(string $value): string
     {
-        $value = Input::compact($value, '');
+        $value = Input::compact($value);
 
         if (\preg_match('/\AVATEX-[A-Z]{2}-[A-Z0-9\/._-]{1,55}\z/', $value) !== 1) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);

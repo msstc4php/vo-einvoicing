@@ -53,6 +53,19 @@ final class ElectronicAddressTest extends TestCase
         self::assertTrue(ElectronicAddress::of('EM', 'a@b.c')->equals(ElectronicAddress::from(" EM:a@b.c\n")));
     }
 
+    public function testOfNormalisesLikeFrom(): void
+    {
+        self::assertSame('EM:abc', (string) ElectronicAddress::of("\n em", "abc \t"));
+        self::assertSame('EM:abc', (string) ElectronicAddress::from(" em:abc \t"));
+    }
+
+    public function testAnEdgeNulOrVerticalTabIsRefused(): void
+    {
+        $this->expectException(InvalidEInvoicingIdentifierException::class);
+
+        ElectronicAddress::from("EM:abc\0");
+    }
+
     public function testTheIdentifierBoundIs254Characters(): void
     {
         self::assertSame(254, \mb_strlen(ElectronicAddress::from('EM:' . \str_repeat("\u{E9}", 254))->identifier()));
@@ -118,7 +131,11 @@ final class ElectronicAddressTest extends TestCase
     {
         yield 'bad scheme' => ['e1', 'x'];
         yield 'empty identifier' => ['EM', ''];
-        yield 'control' => ['EM', "a\n"];
+        yield 'control' => ['EM', "a\x01"];
+        yield 'edge NUL' => ['EM', "a\0"];
+        yield 'edge vertical tab' => ['EM', "a\x0B"];
+        yield 'colon in scheme' => ['EM:x', 'y'];
+        yield 'trailing space in scheme' => ['EM ', 'x'];
         yield 'too long' => ['EM', \str_repeat('a', 255)];
     }
 

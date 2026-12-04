@@ -32,19 +32,20 @@ final class ParticipantIdentifier extends AbstractStringValueObject
     private const string VALUE_PATTERN = '[A-Za-z0-9._~-]{1,130}';
 
     /**
-     * Takes the parts as given, without trimming; {@see self::from()} trims.
+     * Normalises exactly as {@see self::from()} does: surrounding ASCII white space is trimmed. The scheme is the
+     * four digits as given (no inner spaces).
      *
      * @throws InvalidEInvoicingIdentifierException when the scheme or the value is not valid
      */
     public static function of(SchemeCode|string $scheme, string $value): self
     {
-        $scheme = $scheme instanceof SchemeCode ? $scheme : SchemeCode::from($scheme);
+        $scheme = $scheme instanceof SchemeCode ? $scheme->value : \ltrim($scheme, " \t\r\n");
 
-        if (\preg_match('/\A' . self::VALUE_PATTERN . '\z/', $value) !== 1) {
+        if (\preg_match('/\A[0-9]{4}\z/', $scheme) !== 1) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);
         }
 
-        return new self($scheme->value . ':' . $value);
+        return new self($scheme . ':' . $value);
     }
 
     public function scheme(): SchemeCode

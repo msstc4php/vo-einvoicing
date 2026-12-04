@@ -15,8 +15,9 @@ use Override;
  * French addressing identifier (Peppol ICD 0225): `SIREN`, `SIREN_SIRET`, `SIREN_SIRET_<routing code>` or
  * `SIREN_<suffix>` (DGFiP Annexe 3), at most 130 characters. The SIRET starts with the SIREN (Annexe 7 G1.80). A suffix
  * field is never given together with a SIRET field (G1.93); the part after `SIREN_` is a SIRET or routing form only
- * when it is 14 digits, optionally `_` and a routing code, in full, otherwise a suffix (controller ruling). Surrounding whitespace is
- * dropped and the case is kept. Branch F: SIREN and SIRET are checked by format only (see vo-organisations).
+ * when it is 14 digits, optionally `_` and a routing code, in full, otherwise a suffix (this package's reading, see
+ * EINVOICING.md). Surrounding whitespace is dropped and the case is kept. Branch F: SIREN and SIRET are checked by
+ * format only (see vo-organisations).
  *
  * @see https://github.com/msstc4php/vo-einvoicing/blob/main/docs/sources/EINVOICING.md "FR addressing identifier and routing code"
  */
@@ -27,9 +28,12 @@ final class AddressingIdentifier extends AbstractStringValueObject
 
     private const string TYPE = 'French addressing identifier';
 
-    private const string SIRET_PART = '/\A[0-9]{9}_[0-9]{14}(?:_[0-9A-Za-z_-]{1,100})?\z/';
+    private const string SIRET_FRAGMENT = '[0-9]{14}(?:_[0-9A-Za-z_-]{1,100})?';
 
-    private const string SHAPE = '/\A(?:[0-9]{9}|[0-9]{9}_[0-9]{14}(?:_[0-9A-Za-z_-]{1,100})?|[0-9]{9}_(?![0-9]{14}(?:_[0-9A-Za-z_-]{1,100})?\z)[0-9A-Za-z._-]+)\z/';
+    private const string SIRET_PART = '/\A[0-9]{9}_' . self::SIRET_FRAGMENT . '\z/';
+
+    private const string SHAPE = '/\A(?:[0-9]{9}|[0-9]{9}_' . self::SIRET_FRAGMENT
+        . '|[0-9]{9}_(?!' . self::SIRET_FRAGMENT . '\z)[0-9A-Za-z._-]+)\z/';
 
     public function mesh(): AddressingMesh
     {
