@@ -39,7 +39,7 @@ final class ParticipantIdentifier extends AbstractStringValueObject
      */
     public static function of(SchemeCode|string $scheme, string $value): self
     {
-        $scheme = $scheme instanceof SchemeCode ? $scheme->value : \ltrim($scheme, " \t\r\n");
+        $scheme = $scheme instanceof SchemeCode ? $scheme->value : \trim($scheme, " \t\r\n");
 
         if (\preg_match('/\A[0-9]{4}\z/', $scheme) !== 1) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);

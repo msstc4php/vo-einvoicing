@@ -43,7 +43,7 @@ final class ParticipantIdentifierTest extends TestCase
 
     public function testOfNormalisesLikeFrom(): void
     {
-        self::assertSame('0088:abc', (string) ParticipantIdentifier::of(" 0088", "abc \t"));
+        self::assertSame('0088:abc', (string) ParticipantIdentifier::of(' 0088 ', "abc \t"));
     }
 
     public function testAnEdgeNulIsRefused(): void

@@ -135,8 +135,13 @@ final class ElectronicAddressTest extends TestCase
         yield 'edge NUL' => ['EM', "a\0"];
         yield 'edge vertical tab' => ['EM', "a\x0B"];
         yield 'colon in scheme' => ['EM:x', 'y'];
-        yield 'trailing space in scheme' => ['EM ', 'x'];
+        yield 'inner space in scheme' => ['E M', 'x'];
         yield 'too long' => ['EM', \str_repeat('a', 255)];
+    }
+
+    public function testOfTrimsTheScheme(): void
+    {
+        self::assertSame('EM:x', ElectronicAddress::of(" em \t", 'x')->value);
     }
 
     #[DataProvider('malformedParts')]

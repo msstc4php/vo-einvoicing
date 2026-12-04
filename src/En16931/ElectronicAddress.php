@@ -38,7 +38,9 @@ final class ElectronicAddress extends AbstractStringValueObject
      */
     public static function of(string $scheme, string $identifier): self
     {
-        if (\preg_match('/\A(?:[0-9]{4}|[A-Za-z]{2})\z/', \ltrim($scheme, " \t\r\n")) !== 1) {
+        $scheme = \trim($scheme, " \t\r\n");
+
+        if (\preg_match('/\A(?:[0-9]{4}|[A-Za-z]{2})\z/', $scheme) !== 1) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);
         }
 
