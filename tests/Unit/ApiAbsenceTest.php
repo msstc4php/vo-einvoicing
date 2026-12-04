@@ -7,6 +7,8 @@ namespace MSSTC4PHP\ValueObject\EInvoicing\Tests\Unit;
 use MSSTC4PHP\ValueObject\EInvoicing\DE\Geba;
 use MSSTC4PHP\ValueObject\EInvoicing\DE\LeitwegId;
 use MSSTC4PHP\ValueObject\EInvoicing\En16931\ElectronicAddress;
+use MSSTC4PHP\ValueObject\EInvoicing\FR\AddressingIdentifier;
+use MSSTC4PHP\ValueObject\EInvoicing\FR\RoutingCode;
 use MSSTC4PHP\ValueObject\EInvoicing\IT\CodiceDestinatario;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\SchemeCode;
@@ -34,12 +36,16 @@ final class ApiAbsenceTest extends TestCase
             yield Geba::class . '::' . $method => [Geba::class, $method];
         }
 
-        foreach (['fromParts', 'hasValidCheckDigits', 'masked'] as $method) {
+        foreach (['fromParts', 'hasValidCheckDigit', 'masked'] as $method) {
             yield CodiceDestinatario::class . '::' . $method => [CodiceDestinatario::class, $method];
         }
 
-        foreach (['hasValidCheckDigits', 'masked'] as $method) {
-            yield KsefNumber::class . '::' . $method => [KsefNumber::class, $method];
+        yield KsefNumber::class . '::masked' => [KsefNumber::class, 'masked'];
+
+        foreach ([AddressingIdentifier::class, RoutingCode::class] as $class) {
+            foreach (['fromParts', 'hasValidCheckDigit', 'masked'] as $method) {
+                yield $class . '::' . $method => [$class, $method];
+            }
         }
 
         yield LeitwegId::class . '::masked' => [LeitwegId::class, 'masked'];

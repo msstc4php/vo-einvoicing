@@ -8,6 +8,8 @@ use MSSTC4PHP\ValueObject\EInvoicing\DE\Geba;
 use MSSTC4PHP\ValueObject\EInvoicing\DE\LeitwegId;
 use MSSTC4PHP\ValueObject\EInvoicing\En16931\ElectronicAddress;
 use MSSTC4PHP\ValueObject\EInvoicing\Exception\InvalidEInvoicingIdentifierException;
+use MSSTC4PHP\ValueObject\EInvoicing\FR\AddressingIdentifier;
+use MSSTC4PHP\ValueObject\EInvoicing\FR\RoutingCode;
 use MSSTC4PHP\ValueObject\EInvoicing\IT\CodiceDestinatario;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\SchemeCode;
@@ -119,6 +121,8 @@ final class EInvoicingContractTest extends TestCase
             ElectronicAddress::class => ['0088:' . \str_repeat("\u{E9}", 254), ['08:abc']],
             LeitwegId::class => ['123456789012-' . \str_repeat('A', 30) . '-00', ['1-06']],
             Geba::class => ['DE123456789-12345.ABCDEFGH', ['DE12345678']],
+            RoutingCode::class => [\str_repeat('A', 100), ['A.B']],
+            AddressingIdentifier::class => ['732829320_' . \str_repeat('a', 120), ['73282932']],
             CodiceDestinatario::class => ['ABC1234', ['ABC12']],
             KsefNumber::class => [
                 '5265877635-20250826-010000-1AF629-AF',
