@@ -7,6 +7,10 @@ namespace MSSTC4PHP\ValueObject\EInvoicing\Tests\Unit;
 use MSSTC4PHP\ValueObject\EInvoicing\DE\Geba;
 use MSSTC4PHP\ValueObject\EInvoicing\DE\LeitwegId;
 use MSSTC4PHP\ValueObject\EInvoicing\En16931\ElectronicAddress;
+use MSSTC4PHP\ValueObject\EInvoicing\En16931\InvoiceTypeCode;
+use MSSTC4PHP\ValueObject\EInvoicing\En16931\PaymentMeansCode;
+use MSSTC4PHP\ValueObject\EInvoicing\En16931\VatCategoryCode;
+use MSSTC4PHP\ValueObject\EInvoicing\En16931\VatExemptionReasonCode;
 use MSSTC4PHP\ValueObject\EInvoicing\FR\AddressingIdentifier;
 use MSSTC4PHP\ValueObject\EInvoicing\FR\RoutingCode;
 use MSSTC4PHP\ValueObject\EInvoicing\IT\CodiceDestinatario;
@@ -48,6 +52,19 @@ final class ApiAbsenceTest extends TestCase
             }
         }
 
+        foreach ([InvoiceTypeCode::class, PaymentMeansCode::class, VatCategoryCode::class] as $class) {
+            foreach (['isListed', 'isListedInEn16931'] as $method) {
+                yield $class . '::' . $method => [$class, $method];
+            }
+        }
+
+        foreach ([InvoiceTypeCode::class, PaymentMeansCode::class, VatCategoryCode::class, VatExemptionReasonCode::class] as $class) {
+            foreach (['fromParts', 'masked'] as $method) {
+                yield $class . '::' . $method => [$class, $method];
+            }
+        }
+
+        yield VatExemptionReasonCode::class . '::isListedInEn16931' => [VatExemptionReasonCode::class, 'isListedInEn16931'];
         yield LeitwegId::class . '::masked' => [LeitwegId::class, 'masked'];
         yield Geba::class . '::masked' => [Geba::class, 'masked'];
     }

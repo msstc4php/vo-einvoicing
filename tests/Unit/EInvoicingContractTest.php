@@ -7,6 +7,10 @@ namespace MSSTC4PHP\ValueObject\EInvoicing\Tests\Unit;
 use MSSTC4PHP\ValueObject\EInvoicing\DE\Geba;
 use MSSTC4PHP\ValueObject\EInvoicing\DE\LeitwegId;
 use MSSTC4PHP\ValueObject\EInvoicing\En16931\ElectronicAddress;
+use MSSTC4PHP\ValueObject\EInvoicing\En16931\InvoiceTypeCode;
+use MSSTC4PHP\ValueObject\EInvoicing\En16931\PaymentMeansCode;
+use MSSTC4PHP\ValueObject\EInvoicing\En16931\VatCategoryCode;
+use MSSTC4PHP\ValueObject\EInvoicing\En16931\VatExemptionReasonCode;
 use MSSTC4PHP\ValueObject\EInvoicing\Exception\InvalidEInvoicingIdentifierException;
 use MSSTC4PHP\ValueObject\EInvoicing\FR\AddressingIdentifier;
 use MSSTC4PHP\ValueObject\EInvoicing\FR\RoutingCode;
@@ -128,6 +132,10 @@ final class EInvoicingContractTest extends TestCase
                 '5265877635-20250826-010000-1AF629-AF',
                 ['5265877635-20250826-0100001AF629-AE', '5265877635-20250826-0100001AF629'],
             ],
+            InvoiceTypeCode::class => ['380', ['38A']],
+            PaymentMeansCode::class => ['ZZZ', ['1234']],
+            VatCategoryCode::class => ['AE', ['S1']],
+            VatExemptionReasonCode::class => ['VATEX-XX-' . \str_repeat('A', 31), ['X-EU-AE']],
         ];
     }
 

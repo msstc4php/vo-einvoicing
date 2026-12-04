@@ -1,0 +1,11 @@
+vo-einvoicing bundles the code values of the VATEX code list, version 9.0, in src/Internal/VatexCodes.php.
+
+Source: European Commission, DIGITAL, Registry of supporting artefacts to implement EN16931,
+VATEX code list version 9.0, published 2026-10-12 (UTC), in use from 2026-11-15 (UTC).
+https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/Registry+of+supporting+artefacts+to+implement+EN16931
+
+(c) European Union.
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/
+
+Changes made: code values only; names, descriptions and remarks are omitted.
