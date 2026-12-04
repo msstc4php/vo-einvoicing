@@ -1,0 +1,64 @@
+{
+    "name": "msstc4php/vo-einvoicing",
+    "description": "Value objects for e-invoicing identifiers: Peppol participant identifiers, EN 16931 electronic addresses and codes, German Leitweg-ID and GEBA, Italian codice destinatario, Polish KSeF number, French addressing identifier and routing code.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "value-object",
+        "e-invoicing",
+        "peppol",
+        "en16931",
+        "xrechnung",
+        "leitweg-id",
+        "ksef",
+        "fatturapa",
+        "sdi",
+        "chorus-pro",
+        "vatex",
+        "ddd"
+    ],
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "require": {
+        "msstc4php/vo-base": "^1.4",
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.76",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": ">=11.0",
+        "rector/rector": "^2.1",
+        "roave/security-advisories": "dev-latest"
+    },
+    "autoload": {
+        "psr-4": {
+            "MSSTC4PHP\\ValueObject\\EInvoicing\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MSSTC4PHP\\ValueObject\\EInvoicing\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        },
+        "sort-packages": true
+    },
+    "authors": [
+        {
+            "name": "Maxim Shamaev",
+            "email": "maxim.shamaev@gmail.com"
+        }
+    ],
+    "extra": {
+        "bundle-standard": {
+            "kind": "library",
+            "runtime": "php84"
+        }
+    }
+}
