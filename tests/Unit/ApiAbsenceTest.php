@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace MSSTC4PHP\ValueObject\EInvoicing\Tests\Unit;
 
+use MSSTC4PHP\ValueObject\EInvoicing\En16931\ElectronicAddress;
+use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
+use MSSTC4PHP\ValueObject\EInvoicing\Peppol\SchemeCode;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -17,7 +20,11 @@ final class ApiAbsenceTest extends TestCase
      */
     public static function absent(): iterable
     {
-        yield 'nothing is absent yet' => [null, ''];
+        foreach ([SchemeCode::class, ParticipantIdentifier::class, ElectronicAddress::class] as $class) {
+            foreach (['fromParts', 'hasValidCheckDigits', 'masked'] as $method) {
+                yield $class . '::' . $method => [$class, $method];
+            }
+        }
     }
 
     /**

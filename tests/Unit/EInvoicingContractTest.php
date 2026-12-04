@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace MSSTC4PHP\ValueObject\EInvoicing\Tests\Unit;
 
+use MSSTC4PHP\ValueObject\EInvoicing\En16931\ElectronicAddress;
 use MSSTC4PHP\ValueObject\EInvoicing\Exception\InvalidEInvoicingIdentifierException;
+use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
+use MSSTC4PHP\ValueObject\EInvoicing\Peppol\SchemeCode;
 use MSSTC4PHP\ValueObject\Exception\InvalidValueObjectException;
 use MSSTC4PHP\ValueObject\Support\AbstractStringValueObject;
 use PHPUnit\Framework\Attributes\CoversNothing;
@@ -106,7 +109,11 @@ final class EInvoicingContractTest extends TestCase
      */
     private static function rows(): array
     {
-        return [];
+        return [
+            SchemeCode::class => ['9915', ['991']],
+            ParticipantIdentifier::class => ['0088:' . \str_repeat('A', 130), ['0088:a b']],
+            ElectronicAddress::class => ['0088:' . \str_repeat('A', 254), ['08:abc']],
+        ];
     }
 
     /**
