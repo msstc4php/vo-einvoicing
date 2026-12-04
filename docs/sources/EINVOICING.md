@@ -324,7 +324,7 @@ Annexe 7 (règles de gestion), verbatim (re-read 2026-12-04 07:12Z):
 > code is given)
 >
 > G1.93: "Un suffixe ne peut être indiqué lorsque le champ SIRET est renseigné. Le suffixe ne peut être apposé que s'il
-> est associé à un champ SIREN renseigné" (a suffix cannot go with a SIRET; only with a SIREN)
+> est associé à un champ SIREN renseigné" (a suffix field is never given together with a SIRET field; only with a SIREN)
 >
 > G1.83: "Un identifiant de routage doit être obligatoirement qualifié par le qualifiant 0224." (a routing code is
 > qualified by 0224)
@@ -356,8 +356,14 @@ check digits are not enforced (as in `vo-organisations`, where the algorithm is 
 
 Outcome: `FR\AddressingIdentifier` **F** (Peppol 0225): `SIREN` | `SIREN_SIRET` | `SIREN_SIRET_routing` |
 `SIREN_suffix`, suffix `[0-9A-Za-z._-]` (G1.115), routing `[0-9A-Za-z_-]` (G1.95), total at most 130, SIRET root equal
-to the SIREN (G1.80), routing needs a SIRET (G1.91), suffix never with a SIRET (G1.93). `FR\RoutingCode` **F** (ICD
+to the SIREN (G1.80), routing needs a SIRET (G1.91), a suffix field never with a SIRET field (G1.93). `FR\RoutingCode` **F** (ICD
 0224): 1 to 100 of `[0-9A-Za-z_-]`.
+
+Controller ruling (2026-12-04 UTC, owner rule: never refuse a still-valid value): the part after `SIREN_` is a SIRET or
+routing form only when it matches `[0-9]{14}(?:_[0-9A-Za-z_-]{1,100})?` in full; anything else within the G1.115
+charset is a suffix (so `S_<14 digits>_a.b` and `S_<14 digits>_` are suffixes), and G1.80 applies only to values
+classified as SIRET or routing. Cost: a suffix that is literally 14 digits, or 14 digits, `_` and routing-charset text,
+with a different 9-digit root, is read as a SIRET form and refused.
 
 ## EN 16931 code lists and VATEX
 

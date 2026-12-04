@@ -77,6 +77,25 @@ final class AddressingIdentifierTest extends TestCase
         self::assertSame(AddressingMesh::Suffix, AddressingIdentifier::from('732829320_7328293200007x')->mesh());
     }
 
+    public function testAFourteenDigitStartThatIsNotASiretFormIsASuffix(): void
+    {
+        foreach (
+            [
+                '732829320_73282932000074.x' => '73282932000074.x',
+                '732829320_1234567890123.' => '1234567890123.',
+                '732829320_73282932000074_a.b' => '73282932000074_a.b',
+                '732829320_73282932000074_' => '73282932000074_',
+                '732829320_73282932000074_' . \str_repeat('a', 101) => '73282932000074_' . \str_repeat('a', 101),
+            ] as $value => $suffix
+        ) {
+            $id = AddressingIdentifier::from($value);
+
+            self::assertSame(AddressingMesh::Suffix, $id->mesh());
+            self::assertSame($suffix, $id->suffix());
+            self::assertNull($id->siret());
+        }
+    }
+
     public function testTheLengthLimit(): void
     {
         self::assertSame(130, \strlen((string) AddressingIdentifier::from('732829320_' . \str_repeat('a', 120))));
@@ -91,16 +110,13 @@ final class AddressingIdentifierTest extends TestCase
      */
     public static function refused(): iterable
     {
-        yield 'suffix after a siret' => ['732829320_73282932000074_a.b'];
         yield 'eight digits' => ['73282932'];
         yield 'ten digits' => ['7328293201'];
         yield 'empty suffix' => ['732829320_'];
         yield 'space before separator' => ['732829320 _x'];
         yield 'siret of another siren' => ['732829320_55208131766522'];
         yield 'routing of another siren' => ['732829320_55208131766522_A'];
-        yield 'short siret with empty routing' => ['732829320_73282932000074_'];
         yield 'too long' => ['732829320_' . \str_repeat('a', 121)];
-        yield 'routing too long' => ['732829320_73282932000074_' . \str_repeat('a', 101)];
         yield 'accent' => ["732829320_\u{E9}"];
         yield 'inner newline' => ["732829320_a\nb"];
         yield 'empty' => [''];
