@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace MSSTC4PHP\ValueObject\EInvoicing\Tests\Unit\En16931;
 
+use MSSTC4PHP\ValueObject\EInvoicing\En16931\InvoiceTypeCode;
+use MSSTC4PHP\ValueObject\EInvoicing\En16931\VatCategoryCode;
 use MSSTC4PHP\ValueObject\EInvoicing\En16931\VatExemptionReasonCode;
 use MSSTC4PHP\ValueObject\EInvoicing\Exception\InvalidEInvoicingIdentifierException;
 use MSSTC4PHP\ValueObject\EInvoicing\Internal\Input;
@@ -11,12 +13,16 @@ use MSSTC4PHP\ValueObject\EInvoicing\Internal\Reason;
 use MSSTC4PHP\ValueObject\EInvoicing\Internal\Rules;
 use MSSTC4PHP\ValueObject\EInvoicing\Internal\Slice;
 use MSSTC4PHP\ValueObject\EInvoicing\Internal\VatexCodes;
+use MSSTC4PHP\ValueObject\EInvoicing\IT\CodiceDestinatario;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(VatExemptionReasonCode::class)]
+#[UsesClass(CodiceDestinatario::class)]
+#[UsesClass(InvoiceTypeCode::class)]
+#[UsesClass(VatCategoryCode::class)]
 #[UsesClass(Input::class)]
 #[UsesClass(Reason::class)]
 #[UsesClass(Rules::class)]
@@ -35,12 +41,30 @@ final class VatExemptionReasonCodeTest extends TestCase
         self::assertSame('FR', VatExemptionReasonCode::from('VATEX-FR-FRANCHISE')->area());
     }
 
+    public function testStillValidValuesOfOtherListsAreAccepted(): void
+    {
+        self::assertSame('B', (string) VatCategoryCode::from('B'));
+        self::assertSame('999', (string) InvoiceTypeCode::from('999'));
+        self::assertFalse(VatExemptionReasonCode::from('VATEX-XX-NONE')->isListed());
+        self::assertSame('0000000', (string) CodiceDestinatario::from('0000000'));
+        self::assertSame('XXXXXXX', (string) CodiceDestinatario::from('XXXXXXX'));
+    }
+
     /**
      * @return iterable<string, array{string}>
      */
     public static function listed(): iterable
     {
-        foreach (['VATEX-EU-IC', 'VATEX-EU-G', 'VATEX-EU-O', 'VATEX-EU-79-C', 'VATEX-FR-FRANCHISE', 'VATEX-ES-IVA23/24'] as $code) {
+        $codes = [
+            'VATEX-EU-IC',
+            'VATEX-EU-G',
+            'VATEX-EU-O',
+            'VATEX-EU-79-C',
+            'VATEX-FR-FRANCHISE',
+            'VATEX-ES-IVA23/24',
+        ];
+
+        foreach ($codes as $code) {
             yield $code => [$code];
         }
     }
@@ -61,7 +85,8 @@ final class VatExemptionReasonCodeTest extends TestCase
 
     public function testTheLimitsAreAccepted(): void
     {
-        self::assertSame(40, \strlen((string) VatExemptionReasonCode::from('VATEX-XX-' . \str_repeat('A', 31))));
+        self::assertSame(64, \strlen((string) VatExemptionReasonCode::from('VATEX-XX-' . \str_repeat('A', 55))));
+        self::assertSame('VATEX-XX-A.B_C', (string) VatExemptionReasonCode::from('vatex-xx-a.b_c'));
         self::assertSame('VATEX-XX-A', (string) VatExemptionReasonCode::from('VATEX-XX-A'));
     }
 
@@ -74,9 +99,9 @@ final class VatExemptionReasonCodeTest extends TestCase
         yield 'wrong prefix' => ['VAT-EU-AE'];
         yield 'one-letter area' => ['VATEX-E-AE'];
         yield 'digit area' => ['VATEX-E1-AE'];
-        yield 'too long' => ['VATEX-XX-' . \str_repeat('A', 32)];
+        yield 'too long' => ['VATEX-XX-' . \str_repeat('A', 56)];
         yield 'empty' => [''];
-        yield 'symbol' => ['VATEX-EU-A.B'];
+        yield 'symbol' => ['VATEX-EU-A+B'];
     }
 
     #[DataProvider('refused')]

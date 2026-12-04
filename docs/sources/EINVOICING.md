@@ -420,8 +420,8 @@ file is not copied into the package. The column is `Code` in the file, not `code
 
 Outcomes:
 
-- `En16931\VatExemptionReasonCode`: **F** `VATEX-` + 2-letter area + `-` + `[A-Z0-9/-]+`, at most 22 characters in this
-  version (the format check does not use the length, so a longer future code is not refused); `isListed(): bool` is
+- `En16931\VatExemptionReasonCode`: **F** `VATEX-` + 2-letter area + `-` + 1 to 55 characters of `[A-Z0-9/._-]`, 64 in total
+  (controller ruling, 2026-12-04 UTC: a future VATEX code must keep working; the longest in v9.0 is 22, so 64 is a storage bound, not a rule of the list); `isListed(): bool` is
   report only against the bundled v9.0 values and says so in its version stamp.
 - `En16931\InvoiceTypeCode` (1001): **F** 1 to 3 digits; constants for the common codes only (380, 381, 384, 389, 326
   and the like).

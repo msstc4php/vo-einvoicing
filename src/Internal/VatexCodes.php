@@ -10,6 +10,7 @@ namespace MSSTC4PHP\ValueObject\EInvoicing\Internal;
  * Source: European Commission, DIGITAL, Registry of supporting artefacts to implement EN16931, VATEX code list version
  * 9.0, published 2026-10-12 (UTC), in use from 2026-11-15 (UTC),
  * https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/Registry+of+supporting+artefacts+to+implement+EN16931
+ * Genericode file: VATEX.gc in digital-genericodes-2026-11-15.zip.
  * (c) European Union. Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
  * Change made: code values only, names and descriptions omitted.
  *

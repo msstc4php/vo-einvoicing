@@ -135,7 +135,7 @@ final class EInvoicingContractTest extends TestCase
             InvoiceTypeCode::class => ['380', ['38A']],
             PaymentMeansCode::class => ['ZZZ', ['1234']],
             VatCategoryCode::class => ['AE', ['S1']],
-            VatExemptionReasonCode::class => ['VATEX-XX-' . \str_repeat('A', 31), ['X-EU-AE']],
+            VatExemptionReasonCode::class => ['VATEX-XX-' . \str_repeat('A', 55), ['X-EU-AE']],
         ];
     }
 

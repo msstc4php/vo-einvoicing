@@ -58,13 +58,23 @@ final class ApiAbsenceTest extends TestCase
             }
         }
 
-        foreach ([InvoiceTypeCode::class, PaymentMeansCode::class, VatCategoryCode::class, VatExemptionReasonCode::class] as $class) {
+        $codeClasses = [
+            InvoiceTypeCode::class,
+            PaymentMeansCode::class,
+            VatCategoryCode::class,
+            VatExemptionReasonCode::class,
+        ];
+
+        foreach ($codeClasses as $class) {
             foreach (['fromParts', 'masked'] as $method) {
                 yield $class . '::' . $method => [$class, $method];
             }
         }
 
-        yield VatExemptionReasonCode::class . '::isListedInEn16931' => [VatExemptionReasonCode::class, 'isListedInEn16931'];
+        yield VatExemptionReasonCode::class . '::isListedInEn16931' => [
+            VatExemptionReasonCode::class,
+            'isListedInEn16931',
+        ];
         yield LeitwegId::class . '::masked' => [LeitwegId::class, 'masked'];
         yield Geba::class . '::masked' => [Geba::class, 'masked'];
     }

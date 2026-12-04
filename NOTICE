@@ -1,5 +1,6 @@
 vo-einvoicing bundles the code values of the VATEX code list, version 9.0, in src/Internal/VatexCodes.php.
 
+Source file: VATEX.gc in digital-genericodes-2026-11-15.zip (genericode of 2026-11-15).
 Source: European Commission, DIGITAL, Registry of supporting artefacts to implement EN16931,
 VATEX code list version 9.0, published 2026-10-12 (UTC), in use from 2026-11-15 (UTC).
 https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/Registry+of+supporting+artefacts+to+implement+EN16931
