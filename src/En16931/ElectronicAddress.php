@@ -14,34 +14,37 @@ use Override;
 
 /**
  * EN 16931 electronic address (BT-34, BT-49) `<scheme>:<identifier>`, split on the first colon: an EAS scheme (four
- * digits or two upper-case letters such as `EM`) and 1 to 254 characters of UTF-8 without control characters or white
- * space. The 254 is this package's storage bound; EN 16931 sets none. Branch F: no EAS table, so an unlisted scheme is
- * accepted.
+ * digits, or two ASCII letters such as `EM` in any case, stored upper-case) and 1 to 254 characters of valid UTF-8
+ * without control characters (`\p{Cc}`). Surrounding ASCII white space is trimmed by {@see self::from()}; nothing else
+ * is refused (a space, no-break space or zero-width joiner inside is kept). The 254 is this package's storage bound;
+ * EN 16931 sets none. Branch F: no EAS table, so an unlisted scheme is accepted.
  *
  * @see https://github.com/msstc4php/vo-einvoicing/blob/main/docs/sources/EINVOICING.md "EN 16931 code lists and VATEX"
  */
 final class ElectronicAddress extends AbstractStringValueObject
 {
-    /** The length of the longest stored value; frozen for 0.x. */
+    /** The length in characters (not bytes) of the longest stored value; frozen for 0.x. */
     public const int MAX_LENGTH = 259;
 
     private const string TYPE = 'electronic address';
 
-    private const string IDENTIFIER_PATTERN = '[^\p{C}\s]{1,254}';
+    private const string IDENTIFIER_PATTERN = '[^\p{Cc}]{1,254}';
 
     /**
+     * Takes the parts as given, without trimming; {@see self::from()} trims. The scheme is upper-cased.
+     *
      * @throws InvalidEInvoicingIdentifierException when the scheme or the identifier is not valid
      */
     public static function of(string $scheme, string $identifier): self
     {
         if (
-            \preg_match('/\A(?:[0-9]{4}|[A-Z]{2})\z/', $scheme) !== 1
+            \preg_match('/\A(?:[0-9]{4}|[A-Za-z]{2})\z/', $scheme) !== 1
             || \preg_match('/\A' . self::IDENTIFIER_PATTERN . '\z/u', $identifier) !== 1
         ) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);
         }
 
-        return new self($scheme . ':' . $identifier);
+        return new self(\strtoupper($scheme) . ':' . $identifier);
     }
 
     /**
@@ -73,10 +76,10 @@ final class ElectronicAddress extends AbstractStringValueObject
     {
         $value = Input::trim($value);
 
-        if (\preg_match('/\A(?:[0-9]{4}|[A-Z]{2}):' . self::IDENTIFIER_PATTERN . '\z/u', $value) !== 1) {
+        if (\preg_match('/\A(?:[0-9]{4}|[A-Za-z]{2}):' . self::IDENTIFIER_PATTERN . '\z/u', $value) !== 1) {
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);
         }
 
-        return $value;
+        return \strtoupper(Slice::of($value, 0, \strcspn($value, ':'))) . Slice::of($value, \strcspn($value, ':'));
     }
 }

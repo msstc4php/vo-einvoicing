@@ -61,22 +61,44 @@ final class ElectronicAddressTest extends TestCase
         ElectronicAddress::from('EM:' . \str_repeat('a', 255));
     }
 
+    public function testOnlyControlCharactersAreRefusedInsideTheIdentifier(): void
+    {
+        $identifier = "a b\u{A0}c\u{200D}d\u{E000}e\u{FFFE}";
+
+        self::assertSame($identifier, ElectronicAddress::from('EM:' . $identifier)->identifier());
+        self::assertSame($identifier, ElectronicAddress::of('EM', $identifier)->identifier());
+    }
+
+    public function testASchemeLetterIsAcceptedInAnyCaseAndStoredUpperCase(): void
+    {
+        self::assertSame('EM:x', (string) ElectronicAddress::from('em:x'));
+        self::assertSame('EM:x', (string) ElectronicAddress::of('eM', 'x'));
+    }
+
+    public function testTheBoundCountsCharactersNotBytes(): void
+    {
+        $longest = ElectronicAddress::from('0088:' . \str_repeat("\u{1F600}", 254));
+
+        self::assertSame(ElectronicAddress::MAX_LENGTH, \mb_strlen((string) $longest));
+        self::assertGreaterThan(ElectronicAddress::MAX_LENGTH, \strlen((string) $longest));
+    }
+
     /**
      * @return iterable<string, array{string}>
      */
     public static function malformed(): iterable
     {
         yield 'empty' => [''];
-        yield 'lower-case scheme' => ['em:x'];
         yield 'empty identifier' => ['0088:'];
-        yield 'space' => ['0088:a b'];
         yield 'short scheme' => ['08:x'];
         yield 'three letters' => ['EMA:x'];
         yield 'mixed scheme' => ['E8:x'];
+        yield 'only white space after the scheme' => ['EM: '];
         yield 'no colon' => ['EM'];
         yield 'tab' => ["EM:a\tb"];
+        yield 'delete' => ["EM:a\x7F"];
+        yield 'C1 control' => ["EM:a\u{85}"];
         yield 'control' => ["EM:a\x01"];
-        yield 'no-break space' => ["EM:a\u{A0}b"];
         yield 'invalid UTF-8' => ["EM:\xFF"];
     }
 
@@ -94,10 +116,9 @@ final class ElectronicAddressTest extends TestCase
      */
     public static function malformedParts(): iterable
     {
-        yield 'bad scheme' => ['em', 'x'];
+        yield 'bad scheme' => ['e1', 'x'];
         yield 'empty identifier' => ['EM', ''];
-        yield 'space' => ['EM', 'a b'];
-        yield 'trailing newline' => ['EM', "a\n"];
+        yield 'control' => ['EM', "a\n"];
         yield 'too long' => ['EM', \str_repeat('a', 255)];
     }
 

@@ -103,6 +103,10 @@ POLICY 5:
 > documents".
 >
 > The optional `iso6523-actorid-upis::` prefix is accepted and dropped.
+>
+> The Policy writes the full identifier as the meta scheme, `::`, the scheme and the value (`iso6523-actorid-upis::0088:...`)
+> in its identifier examples; the `::` form is not among the extracts quoted above and was not re-read, so `toUri()`
+> and the dropped prefix rest on that examples section of the Policy, not on a quoted rule.
 
 POLICY 6:
 
@@ -408,8 +412,13 @@ Outcomes:
 - `En16931\PaymentMeansCode` (4461): **F** 1 to 3 alphanumerics; constants for the common codes only (30, 31, 48, 49,
   58, 59).
 - `En16931\VatCategoryCode` (5305): **F** 1 to 2 upper-case letters; constants for the 9 codes `S Z E AE K G O L M`.
-- `En16931\ElectronicAddress`: **F** EAS scheme (`\d{4}` or two upper-case letters) + non-empty identifier; delegates
-  nothing.
+- `En16931\ElectronicAddress`: **F** EAS scheme (`\d{4}` or two ASCII letters) + non-empty identifier; delegates
+  nothing. **Controller rulings, 2026-12-04 UTC (no quoted source; EN 16931 gives BT-34 / BT-49 no character set or
+  length):** (1) the identifier is 1 to 254 **characters** of valid UTF-8 with no control character (`\p{Cc}`); the 254
+  is a storage bound so a Doctrine column can be sized, and widening it later is a minor change; nothing else is refused
+  (no-break space, zero-width joiner, private use and inner spaces are accepted); surrounding ASCII white space is
+  trimmed; (2) the scheme is accepted in any case and stored upper-case, a wider accept than the upper-case EAS list
+  (`AN AQ AS AU EM`) strictly needs; (3) `MAX_LENGTH` 259 counts characters (scheme, colon, 254), not bytes.
 
 ## Format only
 

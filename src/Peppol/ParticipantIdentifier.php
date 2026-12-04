@@ -32,6 +32,8 @@ final class ParticipantIdentifier extends AbstractStringValueObject
     private const string VALUE_PATTERN = '[A-Za-z0-9._~-]{1,130}';
 
     /**
+     * Takes the parts as given, without trimming; {@see self::from()} trims.
+     *
      * @throws InvalidEInvoicingIdentifierException when the scheme or the value is not valid
      */
     public static function of(SchemeCode|string $scheme, string $value): self

@@ -112,7 +112,7 @@ final class EInvoicingContractTest extends TestCase
         return [
             SchemeCode::class => ['9915', ['991']],
             ParticipantIdentifier::class => ['0088:' . \str_repeat('A', 130), ['0088:a b']],
-            ElectronicAddress::class => ['0088:' . \str_repeat('A', 254), ['08:abc']],
+            ElectronicAddress::class => ['0088:' . \str_repeat("\u{E9}", 254), ['08:abc']],
         ];
     }
 
