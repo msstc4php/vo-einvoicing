@@ -44,7 +44,7 @@ final class ElectronicAddress extends AbstractStringValueObject
             throw Rules::fail(self::TYPE, Reason::INVALID_FORMAT);
         }
 
-        return new self(\strtoupper($scheme) . ':' . $identifier);
+        return new self($scheme . ':' . $identifier);
     }
 
     /**
