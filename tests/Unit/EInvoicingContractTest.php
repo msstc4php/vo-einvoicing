@@ -11,6 +11,7 @@ use MSSTC4PHP\ValueObject\EInvoicing\Exception\InvalidEInvoicingIdentifierExcept
 use MSSTC4PHP\ValueObject\EInvoicing\IT\CodiceDestinatario;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\SchemeCode;
+use MSSTC4PHP\ValueObject\EInvoicing\PL\KsefNumber;
 use MSSTC4PHP\ValueObject\Exception\InvalidValueObjectException;
 use MSSTC4PHP\ValueObject\Support\AbstractStringValueObject;
 use PHPUnit\Framework\Attributes\CoversNothing;
@@ -119,6 +120,10 @@ final class EInvoicingContractTest extends TestCase
             LeitwegId::class => ['123456789012-' . \str_repeat('A', 30) . '-00', ['1-06']],
             Geba::class => ['DE123456789-12345.ABCDEFGH', ['DE12345678']],
             CodiceDestinatario::class => ['ABC1234', ['ABC12']],
+            KsefNumber::class => [
+                '5265877635-20250826-010000-1AF629-AF',
+                ['5265877635-20250826-0100001AF629-AE', '5265877635-20250826-0100001AF629'],
+            ],
         ];
     }
 

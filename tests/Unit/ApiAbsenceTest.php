@@ -10,6 +10,7 @@ use MSSTC4PHP\ValueObject\EInvoicing\En16931\ElectronicAddress;
 use MSSTC4PHP\ValueObject\EInvoicing\IT\CodiceDestinatario;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\ParticipantIdentifier;
 use MSSTC4PHP\ValueObject\EInvoicing\Peppol\SchemeCode;
+use MSSTC4PHP\ValueObject\EInvoicing\PL\KsefNumber;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -35,6 +36,10 @@ final class ApiAbsenceTest extends TestCase
 
         foreach (['fromParts', 'hasValidCheckDigits', 'masked'] as $method) {
             yield CodiceDestinatario::class . '::' . $method => [CodiceDestinatario::class, $method];
+        }
+
+        foreach (['hasValidCheckDigits', 'masked'] as $method) {
+            yield KsefNumber::class . '::' . $method => [KsefNumber::class, $method];
         }
 
         yield LeitwegId::class . '::masked' => [LeitwegId::class, 'masked'];
