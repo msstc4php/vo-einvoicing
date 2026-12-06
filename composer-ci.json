@@ -64,8 +64,5 @@
             "kind": "library",
             "runtime": "php84"
         }
-    },
-    "conflict": {
-        "phpstan/phpstan": ">=2.4"
     }
 }
